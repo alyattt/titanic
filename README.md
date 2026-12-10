@@ -22,3 +22,5 @@ python analysis/export_site.py /путь/к/train.csv
 ```
 
 Лайнер основан на иллюстрации [artbejo, Openclipart](https://openclipart.org/detail/175422/titanic) (CC0). Golos Text и IBM Plex Mono распространяются по SIL Open Font License. Векторный заголовок использует [NOGGI Таисьи Финашко](https://www.fonts.uprock.ru/fonts/noggi). Тексты лицензий OFL лежат в `assets/fonts/`.
+
+[Открыть сайт «Титаник»](https://alyattt.github.io/titanic/)
