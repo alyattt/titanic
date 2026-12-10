@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e2229">
+  <meta name="description" content="Индивидуальный проект Сафоновой Алевтины о выживаемости пассажиров «Титаника». Сравните три модели на исторических данных.">
+  <title>Титаник · Исследование данных</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="Титаник, наверх">Т / 1912</a>
+      <span class="masthead-caption">Исследование данных</span>
+      <nav aria-label="Навигация">
+        <a href="#experiment">Эксперимент</a>
+        <a href="#results">Результаты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-inner">
+        <p class="eyebrow">01 / Данные катастрофы</p>
+        <img class="hero-ice" src="assets/iceberg.svg" width="850.5" height="366.587" alt="">
+        <div class="hero-copy">
+          <h1 id="title"><img class="wordmark" src="assets/wordmark.svg" width="1015" height="92.5373" alt="Титаник"></h1>
+          <p class="tagline">Кто выжил и что модель может об этом сказать</p>
+          <p class="author">
+            Сафонова Алевтина Вячеславовна
+            <span>КАИТ № 20 / Индивидуальный проект</span>
+          </p>
+        </div>
+        <p class="coordinate" aria-hidden="true">Северная Атлантика / 1912</p>
+        <a class="hero-link" href="#experiment">К эксперименту <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section id="experiment" class="experiment" aria-labelledby="experiment-title">
+      <div class="shell">
+        <p class="eyebrow">02 / Эксперимент</p>
+        <h2 id="experiment-title">Ночь в Атлантике</h2>
+
+        <form id="simulation">
+          <div class="model-picker">
+            <label for="model">Модель</label>
+            <select id="model" disabled>
+              <option value="boosting">Градиентный бустинг</option>
+              <option value="logistic">Логистическая регрессия</option>
+              <option value="forest">Случайный лес</option>
+            </select>
+          </div>
+
+          <div class="seascape" aria-hidden="true">
+            <div class="sky">
+              <svg class="moon" viewBox="0 0 110 132" width="110" height="132">
+                <defs>
+                  <pattern id="moon-digits" width="20" height="12" patternUnits="userSpaceOnUse">
+                    <text class="moon-type" x="0" y="5">1912</text>
+                    <text class="moon-type" x="1" y="11">1219</text>
+                  </pattern>
+                </defs>
+                <path fill="url(#moon-digits)" d="M56 3C23 12 4 38 4 70C4 105 27 128 60 130C84 132 99 118 105 105C74 115 56 94 49 67C42 37 45 15 56 3Z"/>
+              </svg>
+              <span class="star" style="--x: 4%; --y: 52%; --delay: -.6s">1</span>
+              <span class="star" style="--x: 0%; --y: 79%; --delay: -2s">9</span>
+              <span class="star" style="--x: 46%; --y: 6%; --delay: -1s">9</span>
+              <span class="star" style="--x: 73%; --y: 18%; --delay: -4s">2</span>
+              <span class="star" style="--x: 87%; --y: 31%; --delay: -2s">0</span>
+              <span class="star" style="--x: 85%; --y: 68%; --delay: -3s">1</span>
+              <span class="star" style="--x: 63%; --y: 87%; --delay: -5s">8</span>
+            </div>
+
+            <div class="liner-size">
+              <img class="liner" src="assets/liner.svg" width="475.477" height="125.013" alt="">
+            </div>
+            <img class="sea-ice" src="assets/iceberg.svg" width="850.5" height="366.587" alt="">
+            <div class="waves">
+              <img class="wave crest" src="assets/waves-front.svg" width="1280" height="185" alt="">
+              <img class="wave swell" src="assets/waves-middle.svg" width="1280" height="185" alt="">
+              <img class="wave wake" src="assets/waves-back.svg" width="1280" height="185" alt="">
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="size-control">
+              <div class="size-label">
+                <label for="passengers">Пассажиров на борту</label>
+                <output id="size-readout" for="passengers">179</output>
+              </div>
+              <input id="passengers" type="range" min="1" max="179" value="179" aria-describedby="range-help" disabled>
+              <div class="range-scale" aria-hidden="true"><span>1</span><span id="max-passengers">179</span></div>
+              <p id="range-help">Размер корабля меняется вместе с числом пассажиров из проверочной выборки.</p>
+            </div>
+            <button type="submit" class="calculate" disabled>Начать подсчёт <span aria-hidden="true">↘</span></button>
+          </div>
+          <p id="data-status" class="status" role="status">Загружаем данные…</p>
+          <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+        </form>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title">
+      <div class="shell">
+        <p class="eyebrow">03 / После подсчёта</p>
+        <div class="results-header">
+          <h2 id="results-title">Что говорят<br>модели</h2>
+          <p class="dataset">
+            <span><b id="dataset-rows">891</b> пассажир</span>
+            <span><b id="training-rows">712</b> для обучения</span>
+            <span><b id="holdout-rows">179</b> для проверки</span>
+          </p>
+        </div>
+        <p class="section-description">Сравнение трёх моделей на одной отложенной выборке.</p>
+
+        <div class="results-grid">
+          <section class="result-block" aria-labelledby="roc-title">
+            <h3 id="roc-title" class="eyebrow">ROC-AUC / вся проверочная выборка</h3>
+            <ol class="roc-bars chart" id="roc-bars"></ol>
+            <div class="axis" aria-hidden="true"><span>0</span><span>0,5</span><span>1</span></div>
+          </section>
+
+          <section class="result-block forecast" aria-labelledby="forecast-title">
+            <h3 id="forecast-title" class="eyebrow">Ожидаемый исход</h3>
+            <p id="forecast-placeholder">Выбери модель и размер корабля, затем нажми «Начать подсчёт».</p>
+            <div id="forecast" hidden aria-live="polite" aria-atomic="true">
+              <p id="forecast-context" class="forecast-context"></p>
+              <dl class="outcomes">
+                <div><dt>Выживут</dt><dd id="survive"></dd></div>
+                <div><dt>Погибнут</dt><dd id="perish"></dd></div>
+              </dl>
+              <div class="outcomes-scale" aria-hidden="true"><span id="survival-bar"></span></div>
+              <p class="forecast-note">Ожидаемое число выживших — сумма вероятностей выживания для выбранных пассажиров.</p>
+              <p id="actual-outcome" class="actual-outcome"></p>
+            </div>
+          </section>
+        </div>
+
+        <section class="result-block importance" aria-labelledby="importance-title">
+          <div class="importance-header">
+            <h3 id="importance-title" class="eyebrow">Важность признаков</h3>
+            <p class="small-caps">Градиентный бустинг / вся проверочная выборка</p>
+          </div>
+          <p class="section-description">Насколько падает ROC-AUC при перемешивании признака.</p>
+          <ol class="importance-bars chart" id="importance-bars"></ol>
+        </section>
+
+        <div class="sources">
+          <p>Источник / <a href="https://github.com/datasciencedojo/datasets/blob/master/titanic.csv">Titanic · Data Science Dojo</a></p>
+          <p>Шрифт заголовка / <a href="https://www.fonts.uprock.ru/fonts/noggi">NOGGI · Таисья Финашко</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Титаник / Индивидуальный проект</span>
+      <a href="#top">↑ Наверх</a>
+    </div>
+  </footer>
+</body>
+</html>
